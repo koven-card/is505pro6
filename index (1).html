@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f2ea" />
+  <title>Food Price Pulse — CPI dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#top" aria-label="Food Price Pulse home"><span class="brand-mark">fp<span>·</span></span><span class="brand-name">fieldnotes<span> / economics</span></span></a>
+      <div class="rail-label">PROJECT</div>
+      <a class="rail-link active" href="#overview"><span class="rail-icon">◫</span> Overview</a>
+      <a class="rail-link" href="#trend"><span class="rail-icon">⌁</span> Inflation trend</a>
+      <a class="rail-link" href="#metros"><span class="rail-icon">◎</span> Metro comparison</a>
+      <div class="rail-bottom"><div class="rail-label">DATA SOURCE</div><div class="source-chip"><span class="source-dot"></span>FRED · U.S. BLS CPI</div><p>Food at home<br>Food away from home</p><div class="rail-foot">RESEARCH NOTE&nbsp; 01<br>UPDATED WHEN DATA IS LOADED</div></div>
+    </aside>
+    <main id="top">
+      <header class="topbar"><div class="crumb">RESEARCH <span>/</span> FOOD INFLATION</div><div class="topbar-right"><span class="live-dot"></span><span id="dataset-status">Waiting for dataset</span><button class="upload-small" id="open-upload">＋ Load data</button></div></header>
+      <section class="intro" id="overview">
+        <div class="intro-copy"><div class="eyebrow"><span class="eyebrow-line"></span> CONSUMER PRICE INDEX · METROPOLITAN AREAS</div><h1>Food prices,<br><em>two different tables.</em></h1><p class="intro-text">Are grocery prices rising at a different pace than restaurant and takeaway prices? Track the gap across U.S. metros and over time.</p></div>
+        <div class="intro-art" aria-hidden="true"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-seed">✳</div><div class="art-caption">A closer look<br>at the cost of food</div><div class="art-index">CPI / 01</div></div>
+      </section>
+      <section class="toolbar"><div class="toolbar-left"><div class="period-label">CURRENT VIEW</div><div class="select-wrap"><select id="metro-select" aria-label="Select metro area" disabled><option>All metro areas</option></select><span>⌄</span></div></div><div class="toolbar-right"><span class="data-note" id="data-note">Upload a CSV to see your analysis</span><button id="open-upload-2" class="text-button">Choose CSV <span>↗</span></button></div></section>
+      <section class="metrics" aria-label="Latest CPI results">
+        <article class="metric-card metric-home"><div class="metric-head"><span class="metric-dot"></span> FOOD AT HOME</div><div class="metric-value" id="home-value">—<small>%</small></div><div class="metric-foot"><span>12-month inflation</span><span class="metric-index">CPI / GROCERIES</span></div></article>
+        <article class="metric-card metric-away"><div class="metric-head"><span class="metric-dot"></span> FOOD AWAY FROM HOME</div><div class="metric-value" id="away-value">—<small>%</small></div><div class="metric-foot"><span>12-month inflation</span><span class="metric-index">CPI / DINING OUT</span></div></article>
+        <article class="metric-card metric-gap"><div class="metric-head"><span class="metric-dot"></span> INFLATION GAP</div><div class="metric-value" id="gap-value">—<small>pp</small></div><div class="metric-foot"><span id="gap-caption">Away minus at home</span><span class="metric-index">RATE DIFFERENCE</span></div></article>
+      </section>
+      <section class="chart-grid" id="trend">
+        <article class="panel trend-panel"><div class="panel-head"><div><div class="section-kicker">01 / OVER TIME</div><h2>Two paths, one grocery bill.</h2><p class="panel-sub" id="trend-sub">Year-over-year CPI change for the selected view</p></div><div class="legend"><span><i class="legend-home"></i>At home</span><span><i class="legend-away"></i>Away</span></div></div><div class="chart-wrap" id="trend-chart"><div class="empty-chart"><div class="empty-mark">⌁</div><strong>Your trend chart starts here</strong><span>Load the CPI CSV to compare year-over-year food inflation.</span></div></div><div class="chart-foot"><span>12-month percent change</span><span>Source: U.S. Bureau of Labor Statistics via FRED</span></div></article>
+        <article class="panel insight-panel"><div class="section-kicker">READING THE DATA</div><h2>What does the gap tell us?</h2><div class="insight-symbol">↗</div><p class="insight-main" id="insight-main">Waiting for your CPI data.</p><p class="insight-copy" id="insight-copy">Once loaded, this summary compares the latest matched 12-month inflation rates in your selected metro area.</p><div class="insight-rule"></div><div class="insight-stat"><span>LAST OBSERVATION</span><strong id="last-date">—</strong></div><div class="insight-stat"><span>METROS IN DATA</span><strong id="metro-count">—</strong></div></article>
+      </section>
+      <section class="panel metro-panel" id="metros"><div class="panel-head metro-head"><div><div class="section-kicker">02 / ACROSS METROS</div><h2>Where the gap feels different.</h2><p class="panel-sub">Latest matched 12-month inflation by metro area</p></div><div class="table-legend"><span><i class="legend-home"></i>At home</span><span><i class="legend-away"></i>Away</span></div></div><div class="metro-chart" id="metro-chart"><div class="empty-table"><span>Metro comparisons will appear after you load a CSV.</span></div></div><div class="chart-foot"><span>Difference shown in percentage points</span><span>Only metros with matched observations are included</span></div></section>
+      <footer><span>FOOD PRICE PULSE <b>·</b> CPI ANALYSIS</span><span>Rates are calculated from CPI index values as year-over-year percent change.</span></footer>
+    </main>
+  </div>
+  <input type="file" id="file-input" accept=".csv,text/csv" hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
